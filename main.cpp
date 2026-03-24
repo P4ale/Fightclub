@@ -12,6 +12,22 @@ int welcome()
     return eingabe;
 }
 
+int select_class() {
+    int eingabe;
+    std::cout<<"Select a class for your new character."<<std::endl;
+    std::cout<<"Class 1: Standard fighter. 100 hitpoints";
+    std::cout<<"Class 2: Heavy. 120 hitpoints but skips every fith turn";
+    std::cout<<"Class 3: Vampire. Fragile at 60 hitpoints,"
+               " heals a fraction of the damage inflicted upon enemy,"
+               " but takes double damage from fireball";
+    std::cin>>eingabe;
+    if (eingabe < 1 || eingabe > 3) {
+        std::cout<<"Invalid Input. Please try again.";
+        eingabe = select_class();
+    }
+    return eingabe;
+}
+
 void character_input() {
     int eingabe;
     std::cout<<"To choose a premade character, enter 1. To create your own character, enter 2."<<std::endl;
@@ -24,7 +40,9 @@ void character_input() {
         select_character();
     }
     else if (eingabe == 2) {
-        create_character();
+        int character = select_class;
+        int ability1 = abilityselect(0);
+        int ability2 = abilityselect(ability1);
     }
 }
 
@@ -46,6 +64,12 @@ int abilityselect(int chosen) {
     if (chosen != 5) {
         std::cout<<"5 - Poison Dart: Poison your opponent for the next 1-5 turns, inflicting 3 damage per turn."<<std::endl;
     }
+    std::cin>>eingabe;
+    if (eingabe == chosen || eingabe > 5 || eingabe < 1) {
+        std::cout<<"Invalid Input. Please try again.";
+        eingabe = abilityselect(chosen);
+    }
+    return eingabe;
 }
 
 void select_character() {
